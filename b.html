@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boutique · dukaa</title>
+<meta name="theme-color" content="#0B6B4F">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#0B6B4F;--at:#fff;--bg:#fff;--fg:#14110F;--mu:#6B645C;--ln:#E4DDD0;--sf:#F6F1E9;--r:12px}
+[data-m=sombre]{--bg:#14110F;--fg:#F6F1E9;--mu:#A39B8F;--ln:#2E2A26;--sf:#1D1A17}
+*{box-sizing:border-box}
+html{color-scheme:light}[data-m=sombre]{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
+body.has-cart{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{padding-top:28px}
+.id{display:flex;gap:16px;align-items:center}
+.logo{width:64px;height:64px;border-radius:var(--r);border:1px solid var(--ln);object-fit:cover;flex:none;background:var(--sf)}
+.ini{display:grid;place-items:center;font-weight:800;font-size:26px;background:var(--ac);color:var(--at);border:0}
+h1{margin:0;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.ville{margin:2px 0 0;color:var(--mu)}
+.desc{margin:16px 0 0;color:var(--mu);max-width:60ch}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:20px 0 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--ln);border-radius:999px;background:none;font-weight:600}
+.cat[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--at)}
+.liste{margin-top:8px}
+.p{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.ph{width:88px;height:88px;border-radius:var(--r);border:1px solid var(--ln);object-fit:cover;background:var(--sf)}
+.vide{display:grid;place-items:center;color:var(--mu);font-weight:700;font-size:24px}
+.nom{margin:0;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.pd{margin:2px 0 0;color:var(--mu);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;min-height:44px}
+.prix{font-weight:700}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:var(--r);background:var(--ac);color:var(--at);font-weight:600}
+.btn[disabled]{opacity:.6;cursor:wait}
+.step{display:flex;align-items:center}
+.step button{width:44px;height:44px;border:1px solid var(--ln);border-radius:var(--r);background:none;font-size:20px;font-weight:600}
+.step span{min-width:32px;text-align:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(env(safe-area-inset-bottom) + 12px);background:var(--bg);border-top:1px solid var(--ln)}
+.bar .btn{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:600px;margin:0 auto;min-height:52px}
+.bar[hidden]{display:none}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:14px}
+footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;font-weight:600}
+footer svg{width:22px;height:22px}
+dialog{width:100%;max-width:520px;max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:14px 14px 0 0;background:var(--bg);color:var(--fg)}
+dialog::backdrop{background:rgba(20,17,15,.5)}
+@media(min-width:600px){dialog{margin:auto;border-radius:14px}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 0}
+.dh h2{margin:0;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+.db{padding:8px 20px 20px}
+.l{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
+.l .nom{font-size:16px}
+.tot{display:flex;justify-content:space-between;padding:16px 0;font-weight:800;font-size:20px}
+label{display:block;margin-top:14px;font-weight:600;font-size:14px}
+input,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg)}
+textarea{min-height:72px;resize:vertical}
+.err{margin:14px 0 0;color:#B3261E;font-weight:600}
+[data-m=sombre] .err{color:#FF8A80}
+.go{width:100%;margin-top:18px;min-height:52px}
+.ok{text-align:center;padding:12px 0 4px}
+.num{display:inline-block;margin:12px 0;padding:8px 20px;border:1px solid var(--ln);border-radius:var(--r);font:500 34px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em}
+.ok p{margin:8px 0;color:var(--mu)}
+.lien{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sec{background:none;border:1px solid var(--ln);color:var(--fg);margin-top:10px}
+.etat{padding:80px 0;text-align:center;color:var(--mu)}
+@media(prefers-reduced-motion:no-preference){.btn{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="etat">Chargement de la boutique…</p></main>
+<div class="bar" id="bar" hidden><div class="wrap" style="padding:0"><button class="btn" id="voir" type="button"></button></div></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://smfarszclyfglxvswdcs.supabase.co",SB_KEY="sb_publishable_j5dWSI88Ya03cPulZAi5Jw_UVxpTEsh";
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}});
+const SYM={CDF:"FC",USD:"$",XAF:"FCFA",XOF:"FCFA",KES:"KSh",RWF:"FRw",UGX:"USh",TZS:"TSh",BIF:"FBu",NGN:"₦",GHS:"GH₵"};
+const COLS="id,slug,nom,whatsapp,devise,description,ville,logo_url,theme_couleur,theme_mode";
+const slug=((location.pathname.match(/^\/b\/([^/]+)/)||[])[1]||new URLSearchParams(location.search).get("s")||"").toLowerCase();
+const $=s=>document.querySelector(s);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k);return e};
+const safeImg=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:null;
+let B=null,P=[],byId={},cat="",cart=new Map();
+const fmt=n=>new Intl.NumberFormat("fr-FR").format(n)+" "+(SYM[B.devise]||B.devise);
+const total=()=>[...cart].reduce((s,[id,q])=>s+byId[id].prix*q,0);
+const count=()=>[...cart.values()].reduce((s,q)=>s+q,0);
+
+function theme(b){
+  const r=document.documentElement;
+  if(/^#[0-9a-f]{6}$/i.test(b.theme_couleur)){
+    const h=b.theme_couleur,L=(.299*parseInt(h.slice(1,3),16)+.587*parseInt(h.slice(3,5),16)+.114*parseInt(h.slice(5,7),16))/255;
+    r.style.setProperty("--ac",h);r.style.setProperty("--at",L>.62?"#14110F":"#fff");
+    $('meta[name=theme-color]').content=h;
+  }
+  if(b.theme_mode==="sombre")r.dataset.m="sombre";
+}
+
+function notFound(){
+  $("#app").replaceChildren(el("div",{class:"etat"},el("h1",{},"Boutique introuvable"),el("p",{},"Le lien est peut-être mal copié. Demandez-le à nouveau au commerçant.")));
+}
+
+async function init(){
+  if(!slug)return notFound();
+  const {data:b,error}=await sb.from("boutiques").select(COLS).eq("slug",slug).maybeSingle();
+  if(error){$("#app").replaceChildren(el("p",{class:"etat"},"La boutique ne répond pas. Vérifiez votre connexion et rechargez la page."));return}
+  if(!b)return notFound();
+  B=b;theme(b);document.title=b.nom+" · dukaa";
+  const {data:ps}=await sb.from("produits").select("id,nom,description,prix,photo_url,categorie").eq("boutique_id",b.id).eq("actif",true).order("ordre").order("created_at");
+  P=ps||[];byId=Object.fromEntries(P.map(p=>[p.id,p]));
+  draw();
+}
+
+function draw(){
+  const logo=safeImg(B.logo_url);
+  const head=el("header",{},el("div",{class:"id"},
+    logo?el("img",{class:"logo",src:logo,alt:""}):el("div",{class:"logo ini","aria-hidden":"true"},(B.nom[0]||"?").toUpperCase()),
+    el("div",{},el("h1",{},B.nom),B.ville?el("p",{class:"ville"},B.ville):"")),
+    B.description?el("p",{class:"desc"},B.description):"");
+  const cats=[...new Set(P.map(p=>p.categorie).filter(Boolean))];
+  const nav=cats.length?el("div",{class:"cats",role:"group","aria-label":"Catégories"},
+    ...["",...cats].map(c=>el("button",{class:"cat",type:"button","aria-pressed":String(c===cat),onclick:()=>{cat=c;draw()}},c||"Tout"))):"";
+  const vis=P.filter(p=>!cat||p.categorie===cat);
+  const liste=el("div",{class:"liste"},...(vis.length?vis.map(row):[el("p",{class:"etat"},"Cette boutique n'a pas encore de produits.")]));
+  const foot=el("footer",{},el("a",{href:"/"},symbole(),"Propulsé par dukaa"));
+  $("#app").replaceChildren(head,nav,liste,foot);
+  bar();
+}
+
+function symbole(){
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("viewBox","0 0 512 512");s.setAttribute("aria-hidden","true");
+  s.innerHTML='<rect width="512" height="512" rx="116" fill="#0B6B4F"/><path d="M174 238C174 144 338 144 338 238" fill="none" stroke="#F2A93B" stroke-width="38" stroke-linecap="round"/><rect x="104" y="222" width="304" height="54" rx="27" fill="#fff"/><path d="M132 290H380L355 400Q350 420 329 420H183Q162 420 157 400Z" fill="#fff"/><g fill="#0B6B4F"><rect x="100" y="316" width="312" height="16"/><rect x="100" y="358" width="312" height="16"/><rect x="199" y="286" width="16" height="140"/><rect x="297" y="286" width="16" height="140"/></g>';
+  return s;
+}
+
+function row(p){
+  const img=safeImg(p.photo_url);
+  const ctl=el("div",{});
+  const cell=()=>{
+    const q=cart.get(p.id)||0;
+    ctl.replaceChildren(q?el("div",{class:"step"},
+      el("button",{type:"button","aria-label":"Retirer un "+p.nom,onclick:()=>chg(p.id,-1,cell)},"−"),
+      el("span",{"aria-live":"polite"},String(q)),
+      el("button",{type:"button","aria-label":"Ajouter un "+p.nom,onclick:()=>chg(p.id,1,cell)},"+")
+    ):el("button",{class:"btn",type:"button",onclick:()=>chg(p.id,1,cell)},"Ajouter"));
+  };
+  cell();
+  return el("article",{class:"p"},
+    img?el("img",{class:"ph",src:img,alt:"",loading:"lazy"}):el("div",{class:"ph vide","aria-hidden":"true"},(p.nom[0]||"").toUpperCase()),
+    el("div",{},el("h2",{class:"nom"},p.nom),p.description?el("p",{class:"pd"},p.description):"",
+      el("div",{class:"pr"},el("span",{class:"prix"},fmt(p.prix)),ctl)));
+}
+
+function chg(id,d,cell){
+  const q=Math.max(0,Math.min(99,(cart.get(id)||0)+d));
+  q?cart.set(id,q):cart.delete(id);
+  cell();bar();
+  if($("#dlg").open&&$("#dlg").dataset.v==="panier")panier();
+}
+
+function bar(){
+  const n=count(),b=$("#bar");
+  b.hidden=!n;document.body.classList.toggle("has-cart",!!n);
+  if(n)$("#voir").replaceChildren(el("span",{},"Voir mon panier ("+n+")"),el("span",{},fmt(total())));
+}
+$("#voir").addEventListener("click",()=>{panier();if(!$("#dlg").open)$("#dlg").showModal()});
+
+function fermer(){$("#dlg").close()}
+function entete(t){return el("div",{class:"dh"},el("h2",{id:"dt"},t),el("button",{class:"x",type:"button","aria-label":"Fermer",onclick:fermer},"×"))}
+
+function panier(){
+  const d=$("#dlg");d.dataset.v="panier";
+  if(!cart.size){fermer();return}
+  const lignes=[...cart].map(([id,q])=>{const p=byId[id];
+    return el("div",{class:"l"},el("div",{},el("p",{class:"nom"},p.nom),el("span",{style:"color:var(--mu);font-size:14px"},q+" × "+fmt(p.prix))),
+      el("div",{class:"step"},
+        el("button",{type:"button","aria-label":"Retirer un "+p.nom,onclick:()=>chg(id,-1,()=>draw())},"−"),
+        el("span",{},String(q)),
+        el("button",{type:"button","aria-label":"Ajouter un "+p.nom,onclick:()=>chg(id,1,()=>draw())},"+")))});
+  const err=el("p",{class:"err",role:"alert"});
+  const go=el("button",{class:"btn go",type:"submit"},"Commander sur WhatsApp");
+  const f=el("form",{onsubmit:e=>envoyer(e,err,go)},
+    el("label",{for:"n"},"Votre nom"),el("input",{id:"n",name:"nom",required:true,maxlength:"100",autocomplete:"name"}),
+    el("label",{for:"t"},"Votre téléphone"),el("input",{id:"t",name:"tel",type:"tel",required:true,maxlength:"30",autocomplete:"tel",inputmode:"tel",placeholder:"+243 …"}),
+    el("label",{for:"a"},"Adresse de livraison"),el("input",{id:"a",name:"adr",maxlength:"300",autocomplete:"street-address"}),
+    el("label",{for:"o"},"Une précision pour le commerçant"),el("textarea",{id:"o",name:"note",maxlength:"500"}),
+    err,go);
+  d.replaceChildren(entete("Mon panier"),el("div",{class:"db"},...lignes,el("div",{class:"tot"},el("span",{},"Total"),el("span",{},fmt(total()))),f));
+}
+
+const lim=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("delai")),ms))]);
+
+async function envoyer(e,err,go){
+  e.preventDefault();err.textContent="";
+  const f=new FormData(e.target),nom=f.get("nom").trim(),tel=f.get("tel").trim(),adr=f.get("adr").trim(),note=f.get("note").trim();
+  if(tel.replace(/\D/g,"").length<6){err.textContent="Entrez un numéro de téléphone valide.";return}
+  go.disabled=true;go.textContent="Envoi en cours…";
+  const items=[...cart].map(([id,qte])=>({id,qte}));
+  let r=null;
+  try{
+    const res=await lim(sb.rpc("passer_commande",{p_slug:B.slug,p_articles:items,p_nom:nom,p_tel:tel,p_adresse:adr||null,p_note:note||null}),5000);
+    if(res.error){
+      if(res.error.code==="P0001"){err.textContent=res.error.message;go.disabled=false;go.textContent="Commander sur WhatsApp";return}
+    }else r=res.data;
+  }catch(_){}
+  const tot=r?r.total:total(),num=r?r.numero:null;
+  const txt=[num?"Nouvelle commande "+num:"Nouvelle commande","",
+    ...[...cart].map(([id,q])=>q+" × "+byId[id].nom+" : "+fmt(byId[id].prix*q)),"",
+    "Total : "+fmt(tot),"","Nom : "+nom,"Téléphone : "+tel,adr?"Adresse : "+adr:null,note?"Note : "+note:null].filter(x=>x!==null).join("\n");
+  const url="https://wa.me/"+String(r?r.whatsapp:B.whatsapp).replace(/\D/g,"")+"?text="+encodeURIComponent(txt);
+  cart.clear();draw();
+  const d=$("#dlg");d.dataset.v="ok";
+  d.replaceChildren(entete("Commande envoyée"),el("div",{class:"db ok"},
+    num?el("div",{},el("p",{},"Votre numéro de commande"),el("div",{class:"num"},num)):el("p",{},"Votre commande part directement sur WhatsApp."),
+    el("p",{},"Total : "+fmt(tot)),
+    el("p",{},"Si WhatsApp ne s'ouvre pas, appuyez sur le bouton ci-dessous. La commande n'est envoyée au commerçant qu'une fois le message envoyé dans WhatsApp."),
+    el("a",{class:"btn go lien",href:url},"Ouvrir WhatsApp"),
+    el("button",{class:"btn go sec",type:"button",onclick:fermer},"Retour à la boutique")));
+  setTimeout(()=>{location.href=url},400);
+}
+init();
+</script>
+</body>
+</html>

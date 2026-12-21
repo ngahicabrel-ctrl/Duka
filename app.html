@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon espace · dukaa</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B6B4F">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#0B6B4F;--sa:#F2A93B;--fg:#14110F;--mu:#6B645C;--ln:#E4DDD0;--sf:#F6F1E9;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sf);color:var(--fg);font:400 16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.15}h1{font-size:28px}h2{font-size:22px}h3{font-size:17px;font-weight:700}
+.mu{color:var(--mu)}
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:20px;margin-top:16px}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:var(--r);background:var(--ac);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.s{background:#fff;color:var(--fg);border:1px solid var(--ln)}.btn.w100{width:100%}.btn[disabled]{opacity:.6}
+.lk{background:none;border:0;color:var(--ac);font-weight:600;min-height:44px;padding:0}
+label{display:block;margin-top:14px;font-weight:600;font-size:14px}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--ln);border-radius:var(--r);background:#fff}
+textarea{min-height:72px}
+.err{margin:12px 0 0;color:#B3261E;font-weight:600}.okm{margin:12px 0 0;color:var(--ac);font-weight:600}
+.lg{display:block;width:150px;margin:0 auto 28px}
+.auth{max-width:420px;margin:0 auto;padding:48px 20px}
+nav.m{position:sticky;top:0;background:var(--sf);border-bottom:1px solid var(--ln);z-index:2}
+nav.m .w{display:flex;gap:4px;overflow-x:auto;align-items:center;scrollbar-width:none}
+nav.m button{flex:none;min-height:48px;padding:0 12px;background:none;border:0;border-bottom:3px solid transparent;font-weight:600;color:var(--mu)}
+nav.m button[aria-current=page]{color:var(--fg);border-color:var(--ac)}
+main{padding-bottom:48px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.k{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:16px}.k b{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}.row:last-child{border:0}
+.num{font:500 15px "IBM Plex Mono",monospace}
+.st{font-size:13px;font-weight:600;padding:2px 10px;border:1px solid var(--ln);border-radius:99px;white-space:nowrap}
+.st.nouvelle{background:var(--sa);border-color:var(--sa)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:16px}.chips button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--ln);border-radius:99px;background:#fff;font-weight:600}.chips [aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--ln)}.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--fg)}
+.pv{margin-top:16px;border-radius:var(--r);padding:16px;border:1px solid var(--ln)}
+.thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--ln);background:var(--sf);flex:none}
+#qr svg{width:180px;height:180px}
+@media print{body>*:not(#print){display:none!important}#print{display:block!important;text-align:center;padding:40px}}
+#print{display:none}#print svg{width:340px;height:340px}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="print"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const sb=supabase.createClient("https://smfarszclyfglxvswdcs.supabase.co","sb_publishable_j5dWSI88Ya03cPulZAi5Jw_UVxpTEsh");
+const SYM={CDF:"FC",USD:"$",XAF:"FCFA",XOF:"FCFA",KES:"KSh",RWF:"FRw",UGX:"USh",TZS:"TSh",BIF:"FBu",NGN:"₦",GHS:"GH₵"};
+const COLORS=["#0B6B4F","#C4572A","#1F5FA8","#7A4B2A","#B8860B","#2F4F4F","#A63D5C","#14110F"];
+const ST={nouvelle:"Nouvelle",en_preparation:"En préparation",livree:"Livrée",annulee:"Annulée"};
+const $=s=>document.querySelector(s),root=$("#root");
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v===true)e.setAttribute(n,"");else if(v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k);return e};
+const S={user:null,b:null,view:"vue",prods:[],orders:[],f:"",ch:null};
+const fmt=n=>new Intl.NumberFormat("fr-FR").format(n)+" "+(SYM[S.b.devise]||S.b.devise);
+const lien=()=>location.origin+"/b/"+S.b.slug;
+const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,30);
+const fld=(l,n,a={})=>[el("label",{for:n},l),(a.tag==="select"?el("select",{id:n,name:n},...a.opts.map(o=>el("option",{value:o,selected:o===a.v},o))):el(a.tag||"input",{id:n,name:n,...a,tag:null}))];
+const msg=()=>el("p",{class:"err",role:"alert"});
+const logo=()=>el("img",{class:"lg",src:"/assets/logo.svg",alt:"dukaa"});
+
+/* ---------- Connexion ---------- */
+let started=false;
+sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{
+  if(ev==="PASSWORD_RECOVERY")return recov();
+  if(ev==="SIGNED_OUT"){started=false;S.b=null;return auth()}
+  if(s&&!started){started=true;S.user=s.user;start()}
+  if(!s&&ev==="INITIAL_SESSION")auth();
+},0));
+
+function auth(mode="in"){
+  const e=msg(),ok=el("p",{class:"okm",role:"status"}),up=mode==="up",lost=mode==="lost";
+  const b=el("button",{class:"btn w100",type:"submit",style:"margin-top:18px"},lost?"Envoyer le lien":up?"Créer mon compte":"Me connecter");
+  const f=el("form",{onsubmit:async ev=>{ev.preventDefault();e.textContent=ok.textContent="";b.disabled=true;
+    const d=new FormData(ev.target),em=d.get("email").trim(),pw=d.get("pw");let r;
+    if(lost){r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/app"});if(!r.error)ok.textContent="Si ce compte existe, un lien vient d'être envoyé à votre adresse e-mail."}
+    else if(up){r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+"/app"}});if(!r.error&&!r.data.session)ok.textContent="Compte créé. Ouvrez le message que nous venons de vous envoyer pour confirmer votre adresse."}
+    else r=await sb.auth.signInWithPassword({email:em,password:pw});
+    if(r.error)e.textContent=up&&/registered/i.test(r.error.message)?"Cette adresse a déjà un compte. Connectez-vous.":/invalid login/i.test(r.error.message)?"E-mail ou mot de passe incorrect.":"Impossible pour le moment : "+r.error.message;
+    b.disabled=false}},
+    ...fld("Adresse e-mail","email",{type:"email",required:true,autocomplete:"email"}),
+    ...(lost?[]:fld("Mot de passe","pw",{type:"password",required:true,minlength:"8",autocomplete:up?"new-password":"current-password"})),e,ok,b);
+  root.replaceChildren(el("div",{class:"auth"},logo(),el("h1",{},lost?"Mot de passe oublié":up?"Créer ma boutique":"Connexion"),
+    el("p",{class:"mu"},up?"14 jours gratuits, sans carte bancaire.":lost?"Entrez votre e-mail pour recevoir un lien.":"Retrouvez vos commandes."),f,
+    el("div",{style:"margin-top:12px"},up||lost?el("button",{class:"lk",onclick:()=>auth("in")},"J'ai déjà un compte"):el("button",{class:"lk",onclick:()=>auth("up")},"Créer ma boutique"),
+      !lost&&!up?el("div",{},el("button",{class:"lk",onclick:()=>auth("lost")},"Mot de passe oublié")):"")));
+}
+function recov(){
+  const e=msg(),f=el("form",{onsubmit:async ev=>{ev.preventDefault();const r=await sb.auth.updateUser({password:new FormData(ev.target).get("pw")});
+    if(r.error)e.textContent="Mot de passe refusé : "+r.error.message;else{started=false;const{data}=await sb.auth.getSession();S.user=data.session.user;started=true;start()}}},
+    ...fld("Nouveau mot de passe","pw",{type:"password",required:true,minlength:"8",autocomplete:"new-password"}),e,el("button",{class:"btn w100",style:"margin-top:18px"},"Enregistrer"));
+  root.replaceChildren(el("div",{class:"auth"},logo(),el("h1",{},"Nouveau mot de passe"),f));
+}
+
+/* ---------- Démarrage ---------- */
+const COLS="id,slug,nom,whatsapp,devise,description,ville,logo_url,theme_couleur,theme_mode,essai_jusqu_au,paye_jusqu_au";
+async function start(){
+  const{data,error}=await sb.from("boutiques").select(COLS).eq("proprietaire",S.user.id).maybeSingle();
+  if(error)return root.replaceChildren(el("div",{class:"auth"},el("p",{class:"err"},"Impossible de charger votre boutique. Rechargez la page.")));
+  S.b=data;data?shell():wizard();
+}
+function wizard(){
+  const e=msg(),sl=el("input",{id:"slug",name:"slug",required:true,pattern:"[a-z0-9\\-]{3,30}",maxlength:"30"});
+  const f=el("form",{onsubmit:async ev=>{ev.preventDefault();e.textContent="";const d=new FormData(ev.target);
+    const wa="+"+d.get("whatsapp").replace(/\D/g,"");
+    const r=await sb.from("boutiques").insert({nom:d.get("nom").trim(),whatsapp:wa,devise:d.get("devise"),slug:d.get("slug")}).select(COLS).single();
+    if(r.error){e.textContent=r.error.code==="23505"?"Ce nom de lien est déjà pris. Modifiez-le.":r.error.code==="23514"?"Vérifiez le numéro WhatsApp (format +243…) et le lien (3 à 30 lettres, chiffres ou tirets).":"Impossible de créer la boutique : "+r.error.message;return}
+    S.b=r.data;shell()}},
+    ...fld("Nom de la boutique","nom",{required:true,maxlength:"80"}),
+    ...fld("Numéro WhatsApp","whatsapp",{type:"tel",required:true,placeholder:"+243 …",autocomplete:"tel"}),
+    ...fld("Devise","devise",{tag:"select",opts:Object.keys(SYM),v:"USD"}),
+    el("label",{for:"slug"},"Lien de votre boutique"),el("p",{class:"mu",style:"margin:4px 0 0;font-size:14px"},location.host+"/b/…"),sl,e,
+    el("button",{class:"btn w100",style:"margin-top:18px"},"Ouvrir ma boutique"));
+  f.nom.addEventListener("input",()=>{if(!sl.dataset.t)sl.value=slugify(f.nom.value)});sl.addEventListener("input",()=>sl.dataset.t=1);
+  root.replaceChildren(el("div",{class:"auth"},logo(),el("h1",{},"Votre boutique en 3 champs"),el("p",{class:"mu"},"Vous ajouterez vos produits juste après."),f));
+}
+
+/* ---------- Tableau de bord ---------- */
+const VUES={vue:"Vue d'ensemble",cmd:"Commandes",prod:"Produits",bout:"Ma boutique",abo:"Abonnement"};
+function shell(){
+  const nav=el("nav",{class:"m","aria-label":"Menu"},el("div",{class:"w"},...Object.entries(VUES).map(([k,v])=>el("button",{type:"button","aria-current":S.view===k?"page":null,onclick:()=>{S.view=k;shell()}},v)),
+    el("button",{type:"button",style:"margin-left:auto",onclick:()=>sb.auth.signOut()},"Quitter")));
+  const m=el("main",{class:"w"});root.replaceChildren(nav,m);
+  ({vue,cmd,prod,bout,abo})[S.view](m);
+  if(!S.ch)S.ch=sb.channel("cmd").on("postgres_changes",{event:"INSERT",schema:"public",table:"commandes"},()=>{if(S.view==="vue"||S.view==="cmd")shell()}).subscribe();
+}
+const loadOrders=async(n=200)=>{const r=await sb.from("commandes").select("*").eq("boutique_id",S.b.id).order("created_at",{ascending:false}).limit(n);return r.data||[]};
+const orderRow=o=>el("div",{class:"row"},el("div",{},el("span",{class:"num"},o.numero)," ",el("span",{class:"mu"},o.client_nom),el("br"),el("span",{class:"mu",style:"font-size:14px"},new Date(o.created_at).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))),
+  el("div",{style:"text-align:right"},el("b",{},fmt(o.total)),el("br"),el("span",{class:"st "+o.statut},ST[o.statut])));
+
+async function vue(m){
+  m.append(el("h1",{style:"margin-top:24px"},S.b.nom),el("p",{class:"mu"},"Chargement…"));
+  const os=await loadOrders(500),ok=os.filter(o=>o.statut!=="annulee"),d0=new Date();d0.setHours(0,0,0,0);
+  const jour=ok.filter(o=>new Date(o.created_at)>=d0),sum=a=>a.reduce((s,o)=>s+o.total,0);
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(d0);d.setDate(d.getDate()-6+i);const n=new Date(d);n.setDate(n.getDate()+1);return{d,v:sum(ok.filter(o=>{const t=new Date(o.created_at);return t>=d&&t<n}))}});
+  const mx=Math.max(1,...days.map(x=>x.v)),sem=ok.filter(o=>new Date(o.created_at)>=days[0].d);
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 280 110");svg.setAttribute("role","img");svg.setAttribute("aria-label","Ventes des 7 derniers jours");
+  svg.innerHTML=days.map((x,i)=>{const h=Math.round(x.v/mx*80);return`<rect x="${i*40+6}" y="${90-h}" width="28" height="${Math.max(h,2)}" rx="4" fill="#0B6B4F"/><text x="${i*40+20}" y="106" font-size="11" text-anchor="middle" fill="#6B645C">${x.d.toLocaleDateString("fr-FR",{weekday:"short"}).slice(0,3)}</text>`}).join("");
+  m.replaceChildren(el("h1",{style:"margin-top:24px"},S.b.nom),
+    el("div",{class:"g"},el("div",{class:"k"},"Commandes du jour",el("b",{},String(jour.length))),el("div",{class:"k"},"Ventes du jour",el("b",{},fmt(sum(jour)))),
+      el("div",{class:"k"},"Ventes sur 7 jours",el("b",{},fmt(sum(sem)))),el("div",{class:"k"},"Panier moyen",el("b",{},fmt(ok.length?Math.round(sum(ok)/ok.length):0)))),
+    el("div",{class:"card"},el("h3",{},"Ventes des 7 derniers jours"),svg),
+    el("div",{class:"card"},el("h3",{},"Dernières commandes"),...(os.length?os.slice(0,5).map(orderRow):[el("p",{class:"mu"},"Aucune commande pour le moment. Partagez le lien de votre boutique pour recevoir la première.")])));
+}
+async function cmd(m){
+  const os=await loadOrders(),v=os.filter(o=>!S.f||o.statut===S.f);
+  const list=el("div",{class:"card"},...(v.length?v.map(o=>{const r=orderRow(o);
+    const a=el("div",{class:"acts"},...[["en_preparation","En préparation"],["livree","Livrée"],["annulee","Annulée"]].filter(([k])=>k!==o.statut).map(([k,l])=>el("button",{class:"btn s",type:"button",onclick:async()=>{await sb.from("commandes").update({statut:k}).eq("id",o.id);shell()}},l)));
+    const items=el("p",{class:"mu",style:"margin:8px 0 0;font-size:14px"},o.articles.map(x=>x.qte+" × "+x.nom).join(", ")+" — "+o.client_tel+(o.adresse?" — "+o.adresse:"")+(o.note?" — "+o.note:""));
+    return el("div",{style:"border-bottom:1px solid var(--ln);padding-bottom:12px"},r,items,a)}):[el("p",{class:"mu"},"Aucune commande dans cette liste.")]));
+  m.replaceChildren(el("h1",{style:"margin-top:24px"},"Commandes"),el("div",{class:"chips"},...[["","Toutes"],...Object.entries(ST)].map(([k,l])=>el("button",{type:"button","aria-pressed":String(S.f===k),onclick:()=>{S.f=k;shell()}},l))),list);
+}
+async function prod(m,edit){
+  const r=await sb.from("produits").select("*").eq("boutique_id",S.b.id).order("ordre").order("created_at");S.prods=r.data||[];
+  const p=edit||{},e=msg(),form=el("form",{onsubmit:async ev=>{ev.preventDefault();e.textContent="";const d=new FormData(ev.target),file=d.get("photo");let url=p.photo_url||null;
+    if(file&&file.size){if(file.size>5242880){e.textContent="La photo dépasse 5 Mo.";return}
+      const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"})[file.type];if(!ext){e.textContent="Utilisez une photo JPG, PNG ou WebP.";return}
+      const path=S.user.id+"/"+crypto.randomUUID()+"."+ext,u=await sb.storage.from("produits").upload(path,file,{contentType:file.type});
+      if(u.error){e.textContent="Envoi de la photo impossible : "+u.error.message;return}url=sb.storage.from("produits").getPublicUrl(path).data.publicUrl}
+    const row={nom:d.get("nom").trim(),prix:Math.round(Number(d.get("prix"))),categorie:d.get("categorie").trim()||null,description:d.get("description").trim()||null,photo_url:url};
+    const q=p.id?sb.from("produits").update(row).eq("id",p.id):sb.from("produits").insert({...row,boutique_id:S.b.id,ordre:S.prods.length});
+    const x=await q;if(x.error){e.textContent="Enregistrement impossible : "+x.error.message;return}shell()}},
+    ...fld("Nom du produit","nom",{required:true,maxlength:"120",value:p.nom}),...fld("Prix ("+(SYM[S.b.devise]||S.b.devise)+")","prix",{type:"number",required:true,min:"0",step:"1",inputmode:"numeric",value:p.prix}),
+    ...fld("Catégorie","categorie",{maxlength:"60",value:p.categorie,list:"cl"}),el("datalist",{id:"cl"},...[...new Set(S.prods.map(x=>x.categorie).filter(Boolean))].map(c=>el("option",{value:c}))),
+    ...fld("Description","description",{tag:"textarea",maxlength:"500"}),...fld("Photo","photo",{type:"file",accept:"image/jpeg,image/png,image/webp"}),e,
+    el("div",{class:"acts"},el("button",{class:"btn"},p.id?"Enregistrer":"Ajouter le produit"),p.id?el("button",{class:"btn s",type:"button",onclick:()=>prod(m)},"Annuler"):""));
+  if(p.description)form.description.value=p.description;
+  const rows=S.prods.map(x=>el("div",{class:"row"},el("div",{style:"display:flex;gap:12px;align-items:center"},x.photo_url?el("img",{class:"thumb",src:x.photo_url,alt:""}):el("div",{class:"thumb"}),
+    el("div",{},el("b",{},x.nom),el("br"),el("span",{class:"mu"},fmt(x.prix)+(x.categorie?" · "+x.categorie:"")+(x.actif?"":" · masqué")))),
+    el("div",{class:"acts",style:"margin:0"},el("button",{class:"btn s",type:"button",onclick:()=>{prod(m,x);scrollTo(0,0)}},"Modifier"),
+      el("button",{class:"btn s",type:"button",onclick:async()=>{await sb.from("produits").update({actif:!x.actif}).eq("id",x.id);shell()}},x.actif?"Masquer":"Afficher"))));
+  m.replaceChildren(el("h1",{style:"margin-top:24px"},"Produits"),el("div",{class:"card"},el("h3",{},p.id?"Modifier le produit":"Nouveau produit"),form),
+    el("div",{class:"card"},...(rows.length?rows:[el("p",{class:"mu"},"Aucun produit. Ajoutez le premier ci-dessus.")])));
+}
+function bout(m){
+  const b=S.b;let col=b.theme_couleur,mode=b.theme_mode,lg=b.logo_url;const e=msg(),ok=el("p",{class:"okm",role:"status"}),pv=el("div",{class:"pv"});
+  const f=el("form",{onsubmit:async ev=>{ev.preventDefault();e.textContent=ok.textContent="";const d=new FormData(ev.target),file=d.get("logo");
+    if(file&&file.size){const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"})[file.type];if(!ext||file.size>5242880){e.textContent="Logo : JPG, PNG ou WebP, 5 Mo au maximum.";return}
+      const path=S.user.id+"/logo-"+crypto.randomUUID()+"."+ext,u=await sb.storage.from("produits").upload(path,file,{contentType:file.type});if(u.error){e.textContent="Envoi du logo impossible.";return}lg=sb.storage.from("produits").getPublicUrl(path).data.publicUrl}
+    const r=await sb.from("boutiques").update({nom:d.get("nom").trim(),description:d.get("description").trim()||null,ville:d.get("ville").trim()||null,whatsapp:"+"+d.get("whatsapp").replace(/\D/g,""),devise:d.get("devise"),theme_couleur:col,theme_mode:mode,logo_url:lg}).eq("id",b.id).select(COLS).single();
+    if(r.error){e.textContent="Enregistrement impossible : vérifiez le numéro WhatsApp (format +243…).";return}S.b=r.data;ok.textContent="Modifications enregistrées.";}},
+    ...fld("Nom","nom",{required:true,maxlength:"80",value:b.nom}),...fld("Ville","ville",{maxlength:"80",value:b.ville}),...fld("Description","description",{tag:"textarea",maxlength:"500"}),
+    ...fld("Numéro WhatsApp","whatsapp",{type:"tel",required:true,value:b.whatsapp}),...fld("Devise","devise",{tag:"select",opts:Object.keys(SYM),v:b.devise}),...fld("Logo","logo",{type:"file",accept:"image/jpeg,image/png,image/webp"}),
+    el("label",{},"Couleur"),el("div",{class:"sw"},...COLORS.map(c=>el("button",{type:"button",style:"background:"+c,"aria-label":"Couleur "+c,"aria-pressed":String(c===col),onclick:ev=>{col=c;f.querySelectorAll(".sw button").forEach(x=>x.setAttribute("aria-pressed","false"));ev.currentTarget.setAttribute("aria-pressed","true");draw()}}))),
+    ...fld("Affichage","mode",{tag:"select",opts:["clair","sombre"],v:mode}),e,ok,el("button",{class:"btn",style:"margin-top:18px"},"Enregistrer"));
+  f.description.value=b.description||"";
+  const draw=()=>{mode=f.mode.value;const dk=mode==="sombre";Object.assign(pv.style,{background:dk?"#14110F":"#fff",color:dk?"#F6F1E9":"#14110F"});
+    pv.replaceChildren(el("b",{style:"font-size:20px"},f.nom.value||"Ma boutique"),el("p",{style:"margin:4px 0 12px;opacity:.7"},f.ville.value||"Votre ville"),el("span",{class:"btn",style:"background:"+col},"Ajouter"))};
+  f.addEventListener("input",draw);draw();
+  const qr=qrcode(0,"M");qr.addData(lien());qr.make();const qsvg=qr.createSvgTag(6);
+  m.replaceChildren(el("h1",{style:"margin-top:24px"},"Ma boutique"),
+    el("div",{class:"card"},el("h3",{},"Le lien de votre boutique"),el("p",{class:"mu",style:"word-break:break-all"},lien()),
+      el("div",{class:"acts"},el("button",{class:"btn",type:"button",onclick:async ev=>{try{await navigator.clipboard.writeText(lien());ev.target.textContent="Lien copié"}catch(_){prompt("Copiez ce lien",lien())}}},"Copier"),
+        el("a",{class:"btn s",target:"_blank",rel:"noopener",href:"https://wa.me/?text="+encodeURIComponent("Commandez chez "+b.nom+" : "+lien())},"Partager sur WhatsApp"),
+        el("button",{class:"btn s",type:"button",onclick:()=>{$("#print").innerHTML="<h1>"+qsvg.length*0+"</h1>"+qsvg;$("#print h1").textContent=b.nom;print()}},"Imprimer le QR code")),
+      (()=>{const q=el("div",{id:"qr",style:"margin-top:16px"});q.innerHTML=qsvg;return q})()),
+    el("div",{class:"card"},el("h3",{},"Apparence et informations"),f,pv));
+}
+function abo(m){
+  const b=S.b,now=Date.now(),fin=Math.max(new Date(b.essai_jusqu_au),b.paye_jusqu_au?new Date(b.paye_jusqu_au):0),j=Math.ceil((fin-now)/864e5),paye=b.paye_jusqu_au&&new Date(b.paye_jusqu_au)>now;
+  const t="Bonjour, je veux payer mon abonnement dukaa pour la boutique « "+b.nom+" ». E-mail : "+S.user.email;
+  m.replaceChildren(el("h1",{style:"margin-top:24px"},"Abonnement"),el("div",{class:"card"},
+    el("h3",{},j>0?(paye?"Abonnement actif":"Essai gratuit en cours"):"Votre accès est terminé"),
+    el("p",{},j>0?j+" jour"+(j>1?"s":"")+" restant"+(j>1?"s":"")+", jusqu'au "+new Date(fin).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+".":"Les clients ne peuvent plus commander tant que l'abonnement n'est pas payé."),
+    el("p",{class:"mu"},"10 $ par mois. Vous payez dukaa directement par WhatsApp. Nous ne touchons jamais l'argent de vos clients."),
+    el("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://wa.me/243971601855?text="+encodeURIComponent(t)},"Payer mon abonnement")));
+}
+</script>
+</body>
+</html>
