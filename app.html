@@ -61,7 +61,7 @@ const COLORS=["#0F3D5E","#C2410C","#13795B","#1D4ED8","#92400E","#334155","#9F12
 const ST={nouvelle:"Nouvelle",en_preparation:"En préparation",livree:"Livrée",annulee:"Annulée"};
 const $=s=>document.querySelector(s),root=$("#root");
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v===true)e.setAttribute(n,"");else if(v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k);return e};
-const S={user:null,b:null,view:"vue",prods:[],orders:[],f:"",ch:null};
+const S={user:null,b:null,view:"vue",prods:[],orders:[],f:"",ch:null,isAdmin:false};
 const fmt=n=>new Intl.NumberFormat("fr-FR").format(n)+" "+(SYM[S.b.devise]||S.b.devise);
 const lien=()=>location.origin+"/b/"+S.b.slug;
 const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,30);
@@ -105,9 +105,12 @@ function recov(){
 /* ---------- Démarrage ---------- */
 const COLS="id,slug,nom,whatsapp,devise,description,ville,logo_url,theme_couleur,theme_mode,essai_jusqu_au,paye_jusqu_au";
 async function start(){
-  const{data,error}=await sb.from("boutiques").select(COLS).eq("proprietaire",S.user.id).maybeSingle();
+  const[{data,error},{data:adm}]=await Promise.all([
+    sb.from("boutiques").select(COLS).eq("proprietaire",S.user.id).maybeSingle(),
+    sb.rpc("est_admin")
+  ]);
   if(error)return root.replaceChildren(el("div",{class:"auth"},el("p",{class:"err"},"Impossible de charger votre boutique. Rechargez la page.")));
-  S.b=data;data?shell():wizard();
+  S.isAdmin=!!adm;S.b=data;data?shell():wizard();
 }
 function wizard(){
   const e=msg(),sl=el("input",{id:"slug",name:"slug",required:true,pattern:"[a-z0-9\\-]{3,30}",maxlength:"30"});
@@ -129,7 +132,8 @@ function wizard(){
 const VUES={vue:"Vue d'ensemble",cmd:"Commandes",prod:"Produits",bout:"Ma boutique",abo:"Abonnement"};
 function shell(){
   const nav=el("nav",{class:"m","aria-label":"Menu"},el("div",{class:"w"},...Object.entries(VUES).map(([k,v])=>el("button",{type:"button","aria-current":S.view===k?"page":null,onclick:()=>{S.view=k;shell()}},v)),
-    el("button",{type:"button",style:"margin-left:auto",onclick:()=>sb.auth.signOut()},"Quitter")));
+    S.isAdmin?el("a",{href:"/admin",style:"margin-left:auto;min-height:48px;display:inline-flex;align-items:center;padding:0 12px;color:var(--ac);font-weight:700;text-decoration:none;white-space:nowrap"},"Admin"):"",
+    el("button",{type:"button",style:S.isAdmin?"":"margin-left:auto",onclick:()=>sb.auth.signOut()},"Quitter")));
   const m=el("main",{class:"w"});root.replaceChildren(nav,m);
   ({vue,cmd,prod,bout,abo})[S.view](m);
   if(!S.ch)S.ch=sb.channel("cmd").on("postgres_changes",{event:"INSERT",schema:"public",table:"commandes"},()=>{if(S.view==="vue"||S.view==="cmd")shell()}).subscribe();
@@ -206,14 +210,50 @@ function bout(m){
       (()=>{const q=el("div",{id:"qr",style:"margin-top:16px"});q.innerHTML=qsvg;return q})()),
     el("div",{class:"card"},el("h3",{},"Apparence et informations"),f,pv));
 }
-function abo(m){
+async function abo(m){
   const b=S.b,now=Date.now(),fin=Math.max(new Date(b.essai_jusqu_au),b.paye_jusqu_au?new Date(b.paye_jusqu_au):0),j=Math.ceil((fin-now)/864e5),paye=b.paye_jusqu_au&&new Date(b.paye_jusqu_au)>now;
-  const t="Bonjour, je veux payer mon abonnement MaDuka pour la boutique « "+b.nom+" ». E-mail : "+S.user.email;
-  m.replaceChildren(el("h1",{style:"margin-top:24px"},"Abonnement"),el("div",{class:"card"},
-    el("h3",{},j>0?(paye?"Abonnement actif":"Essai gratuit en cours"):"Votre accès est terminé"),
-    el("p",{},j>0?j+" jour"+(j>1?"s":"")+" restant"+(j>1?"s":"")+", jusqu'au "+new Date(fin).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+".":"Les clients ne peuvent plus commander tant que l'abonnement n'est pas payé."),
-    el("p",{class:"mu"},"10 $ par mois. Vous payez MaDuka directement par WhatsApp. Nous ne touchons jamais l'argent de vos clients."),
-    el("a",{class:"btn",target:"_blank",rel:"noopener",href:"https://wa.me/243971601855?text="+encodeURIComponent(t)},"Payer mon abonnement")));
+  const e=msg(),ok=el("p",{class:"okm",role:"status"}),btn=el("button",{class:"btn w100",type:"submit",style:"margin-top:14px"},"Payer 6 130 FCFA (MTN MoMo / Orange)");
+  const t="Bonjour, je viens de payer mon abonnement MaDuka (10 $ / ≈ 6 130 FCFA) par MTN Money pour la boutique « "+b.nom+" ». E-mail : "+S.user.email;
+  const payForm=el("form",{onsubmit:async ev=>{ev.preventDefault();e.textContent=ok.textContent="";btn.disabled=true;
+    const d=new FormData(ev.target),tel=d.get("tel").trim(),methode=d.get("methode");
+    try{
+      const {data,error}=await sb.functions.invoke("payer-abonnement",{body:{telephone:tel,methode}});
+      if(error){e.textContent="Erreur lors de la demande : "+error.message;}
+      else if(data&&data.ok){ok.textContent=data.message||"Demande envoyée ! Validez sur votre téléphone.";}
+      else{ok.textContent=(data&&data.message)||"Demande enregistrée. Confirmez sur WhatsApp.";}
+    }catch(err){e.textContent="Impossible de contacter le service de paiement : "+err.message;}
+    btn.disabled=false;loadHist();
+  }},
+    ...fld("Numéro Mobile Money (Cameroun)","tel",{type:"tel",required:true,placeholder:"+237 6 …",value:b.whatsapp||""}),
+    el("label",{for:"methode"},"Opérateur"),
+    el("select",{id:"methode",name:"methode"},el("option",{value:"mtn_momo"},"MTN Mobile Money"),el("option",{value:"orange_money"},"Orange Money")),
+    e,ok,btn);
+  const hist=el("div",{class:"card"},el("h3",{},"Historique de mes paiements"),el("p",{class:"mu"},"Chargement…"));
+  const loadHist=async()=>{
+    const {data}=await sb.from("paiements").select("created_at,montant_xaf,methode,statut,reference_externe,jours_ajoutes").eq("boutique_id",b.id).order("created_at",{ascending:false}).limit(10);
+    const lbl={paye:"Validé",en_attente:"En attente",echoue:"Échoué"};
+    hist.replaceChildren(el("h3",{},"Historique de mes paiements"),...(data&&data.length?data.map(p=>el("div",{class:"row"},
+      el("div",{},el("b",{class:"num"},p.reference_externe||"—"),el("br"),el("span",{class:"mu",style:"font-size:14px"},new Date(p.created_at).toLocaleDateString("fr-FR")+" · +"+p.jours_ajoutes+" j")),
+      el("div",{style:"text-align:right"},el("b",{},new Intl.NumberFormat("fr-FR").format(p.montant_xaf)+" FCFA"),el("br"),el("span",{class:"st "+(p.statut==="en_attente"?"nouvelle":"")},lbl[p.statut]||p.statut)))):[el("p",{class:"mu"},"Aucun paiement enregistré pour le moment.")]));
+  };
+  m.replaceChildren(
+    el("h1",{style:"margin-top:24px"},"Abonnement"),
+    el("div",{class:"card"},
+      el("h3",{},j>0?(paye?"Abonnement actif":"Essai gratuit en cours"):"Votre accès est terminé"),
+      el("p",{},j>0?j+" jour"+(j>1?"s":"")+" restant"+(j>1?"s":"")+", jusqu'au "+new Date(fin).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+".":"Les clients ne peuvent plus commander tant que l'abonnement n'est pas renouvelé."),
+      el("p",{class:"mu",style:"margin-top:8px"},"Tarif : 10 $ / mois (≈ 6 130 FCFA). Nous ne touchons jamais l'argent de vos clients.")),
+    el("div",{class:"card"},
+      el("h3",{},"Paiement automatique (MTN MoMo / Orange Money)"),
+      el("p",{class:"mu",style:"margin-top:6px"},"Après validation sur votre téléphone, votre boutique est prolongée automatiquement de 30 jours."),
+      payForm),
+    el("div",{class:"card"},
+      el("h3",{},"Paiement direct MTN Money & confirmation WhatsApp"),
+      el("p",{style:"margin-top:8px"},"Envoyez ",el("b",{},"6 130 FCFA (10 $)")," au numéro MTN Money : ",el("b",{class:"num"},"+237 6 76 25 55 62"),"."),
+      el("p",{class:"mu",style:"margin-top:4px"},"Cliquez ensuite ci-dessous pour confirmer sur WhatsApp et activer vos +30 jours rapidement."),
+      el("div",{class:"acts"},el("a",{class:"btn s",target:"_blank",rel:"noopener",href:"https://wa.me/237676255562?text="+encodeURIComponent(t)},"Confirmer sur WhatsApp"))),
+    hist
+  );
+  loadHist();
 }
 </script>
 </body>

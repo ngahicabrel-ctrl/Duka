@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · MaDuka</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F3D5E">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#0F3D5E;--ac-h:#0B2F49;--sa:#D9822B;--ok:#13795B;--err:#B91C1C;--fg:#0F172A;--mu:#475569;--ln:#E2E8F0;--sf:#F8FAFC;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sf);color:var(--fg);font:400 16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--ln);z-index:10}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg);font-weight:800}
+.brand img{height:30px;display:block}
+.badge-adm{background:#0F3D5E;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:0.04em;text-transform:uppercase}
+nav{display:flex;gap:6px;align-items:center}
+.btn{min-height:42px;padding:0 16px;border:0;border-radius:var(--r);background:var(--ac);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--ac-h)}
+.btn.s{background:#fff;color:var(--fg);border:1px solid var(--ln)}
+.btn.s:hover{border-color:var(--ac);background:var(--sf)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+.auth{max-width:420px;margin:56px auto;padding:0 20px}
+.auth img{display:block;height:40px;margin:0 auto 24px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:20px;margin-top:16px}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em}
+.mu{color:var(--mu)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:20px}
+.k{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+.k b{display:block;font-size:30px;font-weight:800;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-top:20px;border-bottom:1px solid var(--ln);padding-bottom:12px;flex-wrap:wrap;align-items:center}
+.tabs button{min-height:40px;padding:0 16px;border:1px solid var(--ln);border-radius:99px;background:#fff;font-weight:600;color:var(--mu)}
+.tabs button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.search{margin-left:auto;min-height:40px;padding:8px 14px;border:1px solid var(--ln);border-radius:99px;background:#fff;min-width:220px}
+label{display:block;margin-top:14px;font-weight:600;font-size:14px}
+input.f{display:block;width:100%;min-height:46px;margin-top:6px;padding:10px 14px;border:1px solid var(--ln);border-radius:var(--r);background:#fff}
+.err{margin:12px 0 0;color:var(--err);font-weight:600}
+.okm{margin:12px 0 0;color:var(--ok);font-weight:600}
+.b-item{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:18px 20px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.b-meta{flex:1;min-width:240px}
+.b-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-title b{font-size:18px}
+.st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--ln);white-space:nowrap}
+.st.actif{background:#E6F4EF;border-color:#A7F3D0;color:#065F46}
+.st.essai{background:#FEF3C7;border-color:#F59E0B;color:#92400E}
+.st.expire{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.note{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:var(--r);padding:14px 18px;font-size:14px;color:#1E3A8A;margin-top:16px}
+.note code{background:#fff;border:1px solid #BFDBFE;padding:1px 6px;border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:50;font-size:14px}
+@media(max-width:640px){.search{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+const sb = supabase.createClient("https://smfarszclyfglxvswdcs.supabase.co","sb_publishable_j5dWSI88Ya03cPulZAi5Jw_UVxpTEsh");
+const $=s=>document.querySelector(s),root=$("#root");
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v===true)e.setAttribute(n,"");else if(v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k);return e};
+
+const S={user:null,tab:"boutiques",filter:"",q:"",boutiques:[],paiements:[]};
+
+function toast(msg){
+  const old=$(".toast");if(old)old.remove();
+  const t=el("div",{class:"toast",role:"status"},msg);
+  document.body.append(t);setTimeout(()=>t.remove(),3200);
+}
+
+sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>{
+  if(ev==="SIGNED_OUT"){S.user=null;return showAuth();}
+  if(s){S.user=s.user;boot();}
+  if(!s&&ev==="INITIAL_SESSION")showAuth();
+},0));
+
+function showAuth(extraMsg=""){
+  const err=el("p",{class:"err",role:"alert"},extraMsg);
+  const btn=el("button",{class:"btn",type:"submit",style:"width:100%;margin-top:18px"},"Connexion administrateur");
+  const f=el("form",{onsubmit:async ev=>{
+    ev.preventDefault();err.textContent="";btn.disabled=true;
+    const d=new FormData(ev.target);
+    const {error}=await sb.auth.signInWithPassword({email:d.get("email").trim(),password:d.get("pw")});
+    if(error)err.textContent="Identifiants invalides : "+error.message;
+    btn.disabled=false;
+  }},
+    el("label",{for:"em"},"E-mail administrateur"),el("input",{class:"f",id:"em",name:"email",type:"email",required:true,autocomplete:"email"}),
+    el("label",{for:"pw"},"Mot de passe"),el("input",{class:"f",id:"pw",name:"pw",type:"password",required:true,autocomplete:"current-password"}),
+    err,btn);
+  root.replaceChildren(el("div",{class:"auth"},el("img",{src:"/assets/logo.svg",alt:"MaDuka"}),el("h1",{style:"text-align:center"},"Espace Admin"),el("p",{class:"mu",style:"text-align:center;margin-top:6px"},"Gestion des abonnements & paiements MaDuka."),el("div",{class:"card"},f)));
+}
+
+async function boot(){
+  const {data:isAdm,error:ae}=await sb.rpc("est_admin");
+  if(ae||!isAdm){
+    return root.replaceChildren(el("div",{class:"auth"},
+      el("img",{src:"/assets/logo.svg",alt:"MaDuka"}),
+      el("div",{class:"card"},
+        el("h2",{},"Accès refusé"),
+        el("p",{class:"mu",style:"margin-top:8px"},"Le compte ",el("b",{},S.user.email)," n'est pas autorisé à accéder au tableau de bord administrateur."),
+        el("div",{class:"acts",style:"margin-top:16px"},
+          el("a",{class:"btn s",href:"/app"},"Retour à ma boutique"),
+          el("button",{class:"btn",type:"button",onclick:()=>sb.auth.signOut()},"Changer de compte")))));
+  }
+  await refresh();
+}
+
+async function refresh(){
+  const [rb,rp]=await Promise.all([sb.rpc("admin_lister_boutiques"),sb.rpc("admin_lister_paiements")]);
+  S.boutiques=rb.data||[];S.paiements=rp.data||[];
+  render();
+}
+
+function getStatut(b){
+  const now=Date.now();
+  const paye=b.paye_jusqu_au?new Date(b.paye_jusqu_au).getTime():0;
+  const essai=b.essai_jusqu_au?new Date(b.essai_jusqu_au).getTime():0;
+  const fin=Math.max(paye,essai);
+  const j=Math.ceil((fin-now)/864e5);
+  if(paye>now)return{code:"actif",label:"Actif ("+j+" j)",fin,j};
+  if(essai>now)return{code:"essai",label:"Essai ("+j+" j)",fin,j};
+  return{code:"expire",label:"Expiré",fin,j};
+}
+
+async function prolonger(bId,bNom,jours,paiementId=null,btn=null){
+  if(btn)btn.disabled=true;
+  const {data,error}=await sb.rpc("admin_prolonger_abonnement",{p_boutique_id:bId,p_jours:jours,p_paiement_id:paiementId});
+  if(error){toast("Erreur : "+error.message);if(btn)btn.disabled=false;return;}
+  toast("+"+jours+" jours ajoutés à « "+bNom+" » !");
+  await refresh();
+}
+
+function render(){
+  const stats=S.boutiques.map(b=>({b,s:getStatut(b)}));
+  const nbActifs=stats.filter(x=>x.s.code==="actif").length;
+  const nbEssais=stats.filter(x=>x.s.code==="essai").length;
+  const nbExp=stats.filter(x=>x.s.code==="expire").length;
+  const nbPayes=S.paiements.filter(p=>p.statut==="paye").length;
+  const nbWait=S.paiements.filter(p=>p.statut==="en_attente").length;
+
+  const head=el("header",{},el("div",{class:"w"},
+    el("a",{class:"brand",href:"/admin"},el("img",{src:"/assets/logo.svg",alt:"MaDuka"}),el("span",{class:"badge-adm"},"Admin")),
+    el("nav",{},
+      el("a",{class:"btn s",href:"/app"},"Mon espace"),
+      el("button",{class:"btn s",type:"button",onclick:()=>sb.auth.signOut()},"Quitter"))));
+
+  const kpis=el("div",{class:"kpis"},
+    el("div",{class:"k"},"Boutiques",el("b",{},String(S.boutiques.length))),
+    el("div",{class:"k"},"Abonnements actifs",el("b",{style:"color:var(--ok)"},String(nbActifs))),
+    el("div",{class:"k"},"Essais en cours",el("b",{style:"color:var(--sa)"},String(nbEssais))),
+    el("div",{class:"k"},"Expirées",el("b",{style:"color:var(--err)"},String(nbExp))),
+    el("div",{class:"k"},"Paiements validés",el("b",{},String(nbPayes)+(nbWait?" (+"+nbWait+" att.)":""))));
+
+  const tabs=el("div",{class:"tabs"},
+    el("button",{type:"button","aria-pressed":String(S.tab==="boutiques"),onclick:()=>{S.tab="boutiques";render()}},"Boutiques ("+S.boutiques.length+")"),
+    el("button",{type:"button","aria-pressed":String(S.tab==="paiements"),onclick:()=>{S.tab="paiements";render()}},"Paiements ("+S.paiements.length+")"),
+    el("button",{type:"button","aria-pressed":String(false),onclick:()=>refresh()},"↻ Actualiser"),
+    S.tab==="boutiques"?el("input",{class:"search",type:"search",placeholder:"Rechercher boutique, ville, email…",value:S.q,oninput:ev=>{S.q=ev.target.value;render();}}):"");
+
+  let content;
+  if(S.tab==="boutiques"){
+    const q=S.q.trim().toLowerCase();
+    const list=stats.filter(({b,s})=>{
+      if(S.filter&&s.code!==S.filter)return false;
+      if(!q)return true;
+      return [b.nom,b.slug,b.ville,b.proprietaire_email,b.whatsapp].filter(Boolean).join(" ").toLowerCase().includes(q);
+    });
+    const flt=el("div",{class:"acts",style:"margin-top:12px"},
+      ...[["","Toutes"], ["actif","Actives"], ["essai","Essais"], ["expire","Expirées"]].map(([k,l])=>
+        el("button",{class:"btn "+(S.filter===k?"":"s"),type:"button",onclick:()=>{S.filter=k;render()}},l)));
+    content=el("div",{},flt,...(list.length?list.map(({b,s})=>{
+      const dStr=new Date(s.fin).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+      const waDigits=String(b.whatsapp||"").replace(/\D/g,"");
+      const b30=el("button",{class:"btn",type:"button",onclick:ev=>prolonger(b.id,b.nom,30,null,ev.currentTarget)},"+30 jours");
+      const b90=el("button",{class:"btn s",type:"button",onclick:ev=>prolonger(b.id,b.nom,90,null,ev.currentTarget)},"+90 j");
+      return el("div",{class:"b-item"},
+        el("div",{class:"b-meta"},
+          el("div",{class:"b-title"},el("b",{},b.nom),el("span",{class:"st "+s.code},s.label)),
+          el("div",{class:"mu",style:"font-size:14px;margin-top:4px"},
+            (b.proprietaire_email||"—")+" · "+(b.ville||"Ville non précisée")+" · "+b.nb_commandes+" cmd"),
+          el("div",{class:"mu",style:"font-size:13.5px;margin-top:2px"},
+            "Fin : ",el("b",{},dStr)," · ",el("span",{class:"mono"},"/b/"+b.slug)," · ",b.whatsapp)),
+        el("div",{class:"acts"},
+          b30,b90,
+          el("a",{class:"btn s",target:"_blank",rel:"noopener",href:"/b/"+b.slug},"Vitrine"),
+          waDigits?el("a",{class:"btn s",target:"_blank",rel:"noopener",href:"https://wa.me/"+waDigits},"WhatsApp"):""));
+    }):[el("div",{class:"card"},el("p",{class:"mu"},"Aucune boutique trouvée."))]));
+  }else{
+    const lbl={paye:"Validé",en_attente:"En attente",echoue:"Échoué"};
+    const cls={paye:"actif",en_attente:"essai",echoue:"expire"};
+    content=el("div",{},...(S.paiements.length?S.paiements.map(p=>{
+      const valBtn=p.statut!=="paye"?el("button",{class:"btn ok",type:"button",onclick:ev=>prolonger(p.boutique_id,p.boutique_nom||"Boutique",p.jours_ajoutes||30,p.id,ev.currentTarget)},"Valider (+"+(p.jours_ajoutes||30)+" j)"):"";
+      return el("div",{class:"b-item"},
+        el("div",{class:"b-meta"},
+          el("div",{class:"b-title"},el("b",{},p.boutique_nom||"Boutique"),el("span",{class:"st "+(cls[p.statut]||"")},lbl[p.statut]||p.statut),el("span",{class:"mono mu"},p.reference_externe||"")),
+          el("div",{class:"mu",style:"font-size:14px;margin-top:4px"},
+            new Intl.NumberFormat("fr-FR").format(p.montant_xaf)+" FCFA ("+p.montant_usd+" $) · "+p.methode+(p.telephone?" · "+p.telephone:"")+" · "+(p.proprietaire_email||"")),
+          el("div",{class:"mu",style:"font-size:13px;margin-top:2px"},new Date(p.created_at).toLocaleString("fr-FR"))),
+        el("div",{class:"acts"},valBtn));
+    }):[el("div",{class:"card"},el("p",{class:"mu"},"Aucun paiement enregistré pour le moment."))]));
+  }
+
+  const note=el("div",{class:"note"},
+    el("b",{},"Encaissement automatique MTN Mobile Money (+237 6 76 25 55 62) : "),
+    "ajoutez vos clés CamPay dans Supabase → Edge Functions → Secrets (",
+    el("code",{},"CAMPAY_TOKEN")," et ",el("code",{},"CAMPAY_WEBHOOK_KEY"),
+    ") puis configurez le webhook sur ",
+    el("code",{},"https://smfarszclyfglxvswdcs.supabase.co/functions/v1/webhook-paiement"),
+    ". En attendant, chaque paiement confirmé sur WhatsApp se prolonge ici en 1 clic.");
+
+  root.replaceChildren(head,el("main",{class:"w",style:"padding:28px 20px 64px"},
+    el("h1",{},"Tableau de bord MaDuka"),
+    el("p",{class:"mu",style:"margin-top:4px"},"Connecté en tant que ",el("b",{},S.user.email)," · Numéro MTN Money : ",el("b",{},"+237 6 76 25 55 62")),
+    kpis,note,tabs,content));
+}
+</script>
+</body>
+</html>
