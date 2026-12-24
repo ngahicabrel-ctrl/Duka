@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>dukaa · Votre boutique en ligne, les commandes sur WhatsApp</title>
+<title>MaDuka · Votre boutique en ligne, les commandes sur WhatsApp</title>
 <meta name="description" content="Créez votre boutique en ligne en 2 minutes. Vos clients commandent depuis un lien, la commande arrive sur votre WhatsApp. 14 jours gratuits, puis 10 $ par mois.">
-<meta name="theme-color" content="#F6F1E9">
+<meta name="theme-color" content="#0F3D5E">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#0B6B4F;--sa:#F2A93B;--fg:#14110F;--mu:#5F584F;--ln:#E4DDD0;--sf:#F6F1E9;--r:12px}
+:root{--ac:#0F3D5E;--ac-h:#0B2F49;--sa:#D9822B;--ok:#13795B;--fg:#0F172A;--mu:#475569;--ln:#E2E8F0;--sf:#F8FAFC;--r:12px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--sf);color:var(--fg);font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -23,8 +23,10 @@ h2{font-size:clamp(26px,5vw,38px)}
 h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 p{margin:0}
 .mu{color:var(--mu)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:var(--r);background:var(--ac);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
-.btn.s{background:none;color:var(--fg);border:1px solid var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:var(--r);background:var(--ac);color:#fff;font-weight:600;font-size:17px;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--ac-h)}
+.btn.s{background:#fff;color:var(--fg);border:1px solid var(--ln)}
+.btn.s:hover{background:var(--sf);border-color:var(--ac)}
 header .w{display:flex;justify-content:space-between;align-items:center;min-height:72px}
 header img{height:34px;display:block}
 header a.l{min-height:44px;display:inline-flex;align-items:center;color:var(--fg);font-weight:600;text-decoration:none}
@@ -38,17 +40,17 @@ header a.l{min-height:44px;display:inline-flex;align-items:center;color:var(--fg
 .scr .v{color:var(--mu);font-size:13px;margin-top:2px}
 .pc{display:flex;gap:6px;margin:12px 0 4px}
 .pc span{padding:6px 12px;border:1px solid var(--ln);border-radius:99px;font-size:13px;font-weight:600}
-.pc span:first-child{background:#C4572A;color:#fff;border-color:#C4572A}
+.pc span:first-child{background:#B45309;color:#fff;border-color:#B45309}
 .it{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
 .it i{width:52px;height:52px;border-radius:10px;background:var(--sf);border:1px solid var(--ln)}
 .it b{display:block;font-size:14px}.it em{font-style:normal;font-size:13px;color:var(--mu)}
 .it .pr{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-weight:700;font-size:14px}
-.it .pr u{text-decoration:none;background:#C4572A;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px}
-.cb{margin-top:14px;background:#C4572A;color:#fff;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.it .pr u{text-decoration:none;background:#B45309;color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px}
+.cb{margin-top:14px;background:#B45309;color:#fff;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;font-weight:600;font-size:14px}
 section{padding:72px 0;border-top:1px solid var(--ln)}
 .steps{display:grid;gap:32px;margin-top:40px;counter-reset:s}
 .steps li{list-style:none;counter-increment:s;padding-left:56px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--sa);display:grid;place-items:center;font-weight:800}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--sa);color:#fff;display:grid;place-items:center;font-weight:800}
 .steps p{margin-top:6px;color:var(--mu);max-width:38ch}
 ol{margin:0;padding:0}
 .prix{display:grid;gap:32px}
@@ -57,7 +59,7 @@ ol{margin:0;padding:0}
 .pb ul{margin:20px 0 24px;padding:0;list-style:none}
 .pb li{padding:10px 0;border-top:1px solid var(--ln)}
 .conf{background:var(--ac);color:#fff;border:0}
-.conf .mu{color:#CFE5DC}
+.conf .mu{color:#CBD5E1}
 .conf .w{max-width:760px}
 details{border-top:1px solid var(--ln)}
 details:last-child{border-bottom:1px solid var(--ln)}
@@ -76,7 +78,7 @@ footer img{height:26px}
 </style>
 </head>
 <body>
-<header><div class="w"><a href="/" aria-label="dukaa, accueil"><img src="/assets/logo.svg" alt="dukaa"></a><a class="l" href="/app">Connexion</a></div></header>
+<header><div class="w"><a href="/" aria-label="MaDuka, accueil"><img src="/assets/logo.svg" alt="MaDuka"></a><a class="l" href="/app">Connexion</a></div></header>
 
 <main>
 <div class="w hero">
@@ -86,7 +88,7 @@ footer img{height:26px}
     <div class="acts"><a class="btn" href="/app">Créer ma boutique</a><a class="btn s" href="#comment">Comment ça marche</a></div>
     <small>14 jours gratuits, sans carte bancaire.</small>
   </div>
-  <div class="tel" role="img" aria-label="Exemple de boutique dukaa sur un téléphone : une pâtisserie avec trois produits et un panier">
+  <div class="tel" role="img" aria-label="Exemple de boutique MaDuka sur un téléphone : une pâtisserie avec trois produits et un panier">
     <div class="scr" aria-hidden="true">
       <div class="t">Pâtisserie Amani</div><div class="v">Goma</div>
       <div class="pc"><span>Gâteaux</span><span>Pains</span></div>
@@ -122,13 +124,13 @@ footer img{height:26px}
 
 <section class="conf"><div class="w">
   <h2>On ne touche jamais votre argent</h2>
-  <p class="mu" style="margin-top:16px;font-size:19px">Vos clients vous paient directement, comme aujourd'hui : en main propre, par mobile money ou à la livraison. dukaa ne reçoit que l'abonnement de 10 $ par mois.</p>
+  <p class="mu" style="margin-top:16px;font-size:19px">Vos clients vous paient directement, comme aujourd'hui : en main propre, par mobile money ou à la livraison. MaDuka ne reçoit que l'abonnement de 10 $ par mois.</p>
 </div></section>
 
 <section><div class="w" style="max-width:760px">
   <h2>Vos questions</h2>
   <div style="margin-top:28px">
-    <details><summary>Faut-il savoir utiliser un ordinateur ?</summary><p>Non. Tout se fait depuis votre téléphone. Si vous savez envoyer un message sur WhatsApp, vous savez utiliser dukaa.</p></details>
+    <details><summary>Faut-il savoir utiliser un ordinateur ?</summary><p>Non. Tout se fait depuis votre téléphone. Si vous savez envoyer un message sur WhatsApp, vous savez utiliser MaDuka.</p></details>
     <details><summary>Comment mes clients paient-ils ?</summary><p>Comme vous le décidez : ils vous paient directement. La commande indique le total exact, vous convenez du paiement avec eux sur WhatsApp.</p></details>
     <details><summary>Que se passe-t-il après les 14 jours ?</summary><p>Vous payez 10 $ par mois en envoyant un message WhatsApp. Si vous ne payez pas, vos clients ne peuvent plus commander, mais vos produits et vos commandes restent enregistrés.</p></details>
     <details><summary>Puis-je changer les couleurs et le logo ?</summary><p>Oui. Vous choisissez parmi 8 couleurs, le mode clair ou sombre, et vous ajoutez votre logo.</p></details>
@@ -143,6 +145,6 @@ footer img{height:26px}
 </div></section>
 </main>
 
-<footer><div class="w"><img src="/assets/logo.svg" alt="dukaa"><span>Vous avez une question ? Écrivez-nous sur WhatsApp au +243 971 601 855.</span></div></footer>
+<footer><div class="w"><img src="/assets/logo.svg" alt="MaDuka"><span>Vous avez une question ? Écrivez-nous sur WhatsApp au +243 971 601 855.</span></div></footer>
 </body>
 </html>

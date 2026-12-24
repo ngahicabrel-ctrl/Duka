@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 128">
+  <g transform="scale(0.25)">
+    <rect width="512" height="512" rx="116" fill="#FFFFFF"/>
+    <path d="M108 214L142 132H370L404 214Z" fill="#0F3D5E"/>
+    <rect x="108" y="214" width="296" height="36" rx="18" fill="#D9822B"/>
+    <path d="M138 268H374V368Q374 394 348 394H306V312L256 356L206 312V394H164Q138 394 138 368Z" fill="#0F3D5E"/>
+    <rect x="190" y="132" width="22" height="82" fill="#FFFFFF" opacity="0.18"/>
+    <rect x="245" y="132" width="22" height="82" fill="#FFFFFF" opacity="0.18"/>
+    <rect x="300" y="132" width="22" height="82" fill="#FFFFFF" opacity="0.18"/>
+  </g>
+  <text x="156" y="92" font-family="'Schibsted Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="82" font-weight="800" letter-spacing="-2" fill="#FFFFFF">MaDuka<tspan fill="#D9822B">.</tspan></text>
+</svg>

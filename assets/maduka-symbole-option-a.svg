@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#0F3D5E"/>
+  <!-- Storefront roof / stylized M awning -->
+  <path d="M108 214L142 132H370L404 214Z" fill="#FFFFFF"/>
+  <!-- Awning warm copper-amber scallops / accent bar -->
+  <rect x="108" y="214" width="296" height="36" rx="18" fill="#D9822B"/>
+  <!-- Clean storefront body with bold geometric M doorway -->
+  <path d="M138 268H374V368Q374 394 348 394H306V312L256 356L206 312V394H164Q138 394 138 368Z" fill="#FFFFFF"/>
+  <!-- Subtle horizontal awning stripes in brand navy -->
+  <rect x="190" y="132" width="22" height="82" fill="#0F3D5E" opacity="0.14"/>
+  <rect x="245" y="132" width="22" height="82" fill="#0F3D5E" opacity="0.14"/>
+  <rect x="300" y="132" width="22" height="82" fill="#0F3D5E" opacity="0.14"/>
+</svg>

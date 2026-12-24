@@ -1,0 +1,13 @@
+# Secrets & environment
+.env
+.env.*
+credentials.json
+token.json
+
+# Local scratch & intermediate files
+.tmp/
+.vercel/
+node_modules/
+
+# Internal archives & old dukaa assets
+elses/

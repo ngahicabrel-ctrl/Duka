@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 128">
+  <g transform="scale(0.25)">
+    <rect width="512" height="512" rx="116" fill="#FFFFFF"/>
+    <path d="M188 196V168C188 124 324 124 324 168V196" fill="none" stroke="#D9822B" stroke-width="34" stroke-linecap="round"/>
+    <path d="M132 198Q132 184 146 184H366Q380 184 380 198L398 378Q400 404 374 404H138Q112 404 114 378Z" fill="#0F3D5E"/>
+    <path d="M182 346V248L256 308L330 248V346" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="156" y="92" font-family="'Schibsted Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="82" font-weight="800" letter-spacing="-2" fill="#FFFFFF">MaDuka</text>
+</svg>

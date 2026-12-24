@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#0F3D5E"/>
+  <!-- Shopping bag handle in copper-amber -->
+  <path d="M188 196V168C188 124 324 124 324 168V196" fill="none" stroke="#D9822B" stroke-width="34" stroke-linecap="round"/>
+  <!-- Clean rounded shopping bag body -->
+  <path d="M132 198Q132 184 146 184H366Q380 184 380 198L398 378Q400 404 374 404H138Q112 404 114 378Z" fill="#FFFFFF"/>
+  <!-- Bold geometric M emblem cut into bag -->
+  <path d="M182 346V248L256 308L330 248V346" fill="none" stroke="#0F3D5E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Boutique · dukaa</title>
-<meta name="theme-color" content="#0B6B4F">
+<title>Boutique · MaDuka</title>
+<meta name="theme-color" content="#0F3D5E">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#0B6B4F;--at:#fff;--bg:#fff;--fg:#14110F;--mu:#6B645C;--ln:#E4DDD0;--sf:#F6F1E9;--r:12px}
-[data-m=sombre]{--bg:#14110F;--fg:#F6F1E9;--mu:#A39B8F;--ln:#2E2A26;--sf:#1D1A17}
+:root{--ac:#0F3D5E;--at:#fff;--bg:#fff;--fg:#0F172A;--mu:#475569;--ln:#E2E8F0;--sf:#F8FAFC;--r:12px}
+[data-m=sombre]{--bg:#0F172A;--fg:#F8FAFC;--mu:#94A3B8;--ln:#334155;--sf:#1E293B}
 *{box-sizing:border-box}
 html{color-scheme:light}[data-m=sombre]{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
@@ -63,7 +63,7 @@ dialog::backdrop{background:rgba(20,17,15,.5)}
 label{display:block;margin-top:14px;font-weight:600;font-size:14px}
 input,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--ln);border-radius:var(--r);background:var(--bg)}
 textarea{min-height:72px;resize:vertical}
-.err{margin:14px 0 0;color:#B3261E;font-weight:600}
+.err{margin:14px 0 0;color:#B91C1C;font-weight:600}
 [data-m=sombre] .err{color:#FF8A80}
 .go{width:100%;margin-top:18px;min-height:52px}
 .ok{text-align:center;padding:12px 0 4px}
@@ -114,7 +114,7 @@ async function init(){
   const {data:b,error}=await sb.from("boutiques").select(COLS).eq("slug",slug).maybeSingle();
   if(error){$("#app").replaceChildren(el("p",{class:"etat"},"La boutique ne répond pas. Vérifiez votre connexion et rechargez la page."));return}
   if(!b)return notFound();
-  B=b;theme(b);document.title=b.nom+" · dukaa";
+  B=b;theme(b);document.title=b.nom+" · MaDuka";
   const {data:ps}=await sb.from("produits").select("id,nom,description,prix,photo_url,categorie").eq("boutique_id",b.id).eq("actif",true).order("ordre").order("created_at");
   P=ps||[];byId=Object.fromEntries(P.map(p=>[p.id,p]));
   draw();
@@ -131,7 +131,7 @@ function draw(){
     ...["",...cats].map(c=>el("button",{class:"cat",type:"button","aria-pressed":String(c===cat),onclick:()=>{cat=c;draw()}},c||"Tout"))):"";
   const vis=P.filter(p=>!cat||p.categorie===cat);
   const liste=el("div",{class:"liste"},...(vis.length?vis.map(row):[el("p",{class:"etat"},"Cette boutique n'a pas encore de produits.")]));
-  const foot=el("footer",{},el("a",{href:"/"},symbole(),"Propulsé par dukaa"));
+  const foot=el("footer",{},el("a",{href:"/"},symbole(),"Propulsé par MaDuka"));
   $("#app").replaceChildren(head,nav,liste,foot);
   bar();
 }
@@ -139,7 +139,7 @@ function draw(){
 function symbole(){
   const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
   s.setAttribute("viewBox","0 0 512 512");s.setAttribute("aria-hidden","true");
-  s.innerHTML='<rect width="512" height="512" rx="116" fill="#0B6B4F"/><path d="M174 238C174 144 338 144 338 238" fill="none" stroke="#F2A93B" stroke-width="38" stroke-linecap="round"/><rect x="104" y="222" width="304" height="54" rx="27" fill="#fff"/><path d="M132 290H380L355 400Q350 420 329 420H183Q162 420 157 400Z" fill="#fff"/><g fill="#0B6B4F"><rect x="100" y="316" width="312" height="16"/><rect x="100" y="358" width="312" height="16"/><rect x="199" y="286" width="16" height="140"/><rect x="297" y="286" width="16" height="140"/></g>';
+  s.innerHTML='<rect width="512" height="512" rx="116" fill="#0F3D5E"/><path d="M188 196V168C188 124 324 124 324 168V196" fill="none" stroke="#D9822B" stroke-width="34" stroke-linecap="round"/><path d="M132 198Q132 184 146 184H366Q380 184 380 198L398 378Q400 404 374 404H138Q112 404 114 378Z" fill="#fff"/><path d="M182 346V248L256 308L330 248V346" fill="none" stroke="#0F3D5E" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>';
   return s;
 }
 
